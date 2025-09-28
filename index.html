@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanista | Growth Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #F8F9FA;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .accent-text {
+            color: #EA580C; /* A rich, vibrant orange from Tailwind's orange-600 */
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pricing-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .highlight-badge {
+            transform: rotate(45deg);
+        }
+        /* Style for scroll-based animation in modals */
+        .prose > * {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card {
+            display: block;
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header id="home" class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold accent-text">Scanista</h1>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#services" class="text-gray-600 hover:text-gray-900 transition-colors">Services</a>
+                <a href="#process" class="text-gray-600 hover:text-gray-900 transition-colors">Process</a>
+                <a href="#journal" class="text-gray-600 hover:text-gray-900 transition-colors">Insights</a>
+                <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors">About</a>
+                <a href="#inquiry" class="text-gray-600 hover:text-gray-900 transition-colors">Contact</a>
+            </nav>
+            <a href="#services" class="hidden md:inline-block bg-gray-800 text-white font-semibold px-5 py-2 rounded-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow">
+                Begin Your Growth
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-white/95">
+            <a href="#services" class="block py-2 text-gray-600 hover:text-gray-900">Services</a>
+            <a href="#process" class="block py-2 text-gray-600 hover:text-gray-900">Process</a>
+            <a href="#journal" class="block py-2 text-gray-600 hover:text-gray-900">Insights</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-gray-900">About</a>
+            <a href="#inquiry" class="block py-2 text-gray-600 hover:text-gray-900">Contact</a>
+            <a href="#services" class="block mt-4 bg-gray-800 text-white text-center font-semibold px-5 py-2 rounded-lg hover:bg-gray-900 shadow">Begin Your Growth</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="py-24 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">Clarity. Momentum. Growth.</h2>
+                <h3 class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">I architect custom-built growth strategies and the digital tools you need to execute them, turning ambitious goals into measurable results.</h3>
+                <a href="#services" class="mt-8 inline-block bg-gray-800 text-white font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
+                    Activate Your Growth
+                </a>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <section class="py-6 border-t border-b border-gray-200">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="text-gray-500 font-semibold">✓ Growth Systems Architect</div>
+                    <div class="text-gray-500 font-semibold">✓ AI-Powered Automation Specialist</div>
+                    <div class="text-gray-500 font-semibold">✓ Custom Digital Tool Development</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="py-20 fade-in-section">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Searching for a Signal in the Noise</h2>
+                <p class="mt-4 text-lg text-gray-600">The modern market is saturated. Your time, your most valuable asset, is spent chasing leads with no buying intent, navigating outdated data, and facing a stalled sales pipeline. This isn't just inefficient—it's disheartening.</p>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section class="py-20 bg-white fade-in-section">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Precision, Intelligence, and Opportunity.</h2>
+                <p class="mt-4 text-lg text-gray-600">
+                    <span class="font-bold accent-text">The Scanista Spark List™</span> is more than a list; it is the cornerstone of your growth strategy. By fusing AI-driven signal detection with meticulous human verification, I deliver a strategic asset of high-intent prospects, ready for engagement.
+                </p>
+                <p class="mt-4 text-lg text-gray-600"><span class="font-semibold">It's time to replace noise with signal, and guesswork with strategy.</span></p>
+            </div>
+        </section>
+        
+        <!-- Process Section -->
+        <section id="process" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900">The Architect's Process</h2>
+                <div class="mt-16 grid md:grid-cols-3 gap-12 text-left border-t pt-12 border-gray-200">
+                    <div>
+                        <p class="text-4xl font-bold accent-text">01</p>
+                        <h3 class="mt-4 text-xl font-bold text-gray-900">Define Parameters</h3>
+                        <p class="mt-2 text-gray-600">We begin by architecting your Ideal Customer Profile (ICP), defining the precise data points that signal your perfect client.</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold accent-text">02</p>
+                        <h3 class="mt-4 text-xl font-bold text-gray-900">AI Signal Detection</h3>
+                        <p class="mt-2 text-gray-600">My proprietary system scans millions of public data points, identifying companies that match your ICP and exhibit high-intent buying signals.</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold accent-text">03</p>
+                        <h3 class="mt-4 text-xl font-bold text-gray-900">Analyst Verification</h3>
+                        <p class="mt-2 text-gray-600">Each AI-sourced lead is then manually verified by me to ensure unparalleled data accuracy and a perfect strategic fit for your business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services & Pricing Section -->
+        <section id="services" class="py-20 bg-white fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900">Choose Your Spark List</h2>
+                <div class="mt-12 grid md:grid-cols-3 gap-8">
+                    <!-- Starter List -->
+                    <div class="pricing-card bg-white border border-gray-200 rounded-xl p-8 flex flex-col">
+                        <h3 class="text-2xl font-bold text-gray-900">Starter List</h3>
+                        <p class="mt-4 text-gray-600">Perfect for a targeted campaign.</p>
+                        <div class="mt-6 text-4xl font-extrabold text-gray-900">$99</div>
+                        <ul class="mt-6 space-y-4 text-gray-700 flex-grow">
+                            <li class="flex items-center"><svg class="w-5 h-5 accent-text mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>30 Analyst-Verified Leads</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 accent-text mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>3 Business Day Delivery</li>
+                        </ul>
+                        <button data-package="Starter List" class="open-modal-btn mt-8 block w-full bg-white text-gray-800 text-center font-semibold py-3 rounded-lg border border-gray-800 hover:bg-gray-100 transition">Get Started</button>
+                    </div>
+
+                    <!-- Business Growth List -->
+                    <div class="pricing-card relative bg-gray-900 text-white rounded-xl p-8 flex flex-col shadow-xl">
+                         <div class="absolute top-0 right-0 overflow-hidden w-28 h-28">
+                            <div class="highlight-badge absolute top-8 right-[-34px] bg-orange-500 text-white text-sm font-bold w-48 text-center py-1">Most Popular</div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Business Growth List</h3>
+                        <p class="mt-4 text-gray-300">Designed for a sustained sales effort.</p>
+                        <div class="mt-6 text-4xl font-extrabold text-white">$249</div>
+                        <ul class="mt-6 space-y-4 text-gray-200 flex-grow">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-orange-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>100 Analyst-Verified Leads</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-orange-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>5 Business Day Delivery</li>
+                        </ul>
+                        <button data-package="Business Growth List" class="open-modal-btn mt-8 block w-full bg-orange-500 text-white text-center font-semibold py-3 rounded-lg hover:bg-orange-600 transition">Get Started</button>
+                    </div>
+                    
+                    <!-- Monthly Pipeline -->
+                     <div class="pricing-card bg-white border border-gray-200 rounded-xl p-8 flex flex-col">
+                        <h3 class="text-2xl font-bold text-gray-900">Monthly Pipeline</h3>
+                        <p class="mt-4 text-gray-600">Sustained lead flow for predictable growth.</p>
+                        <div class="mt-6"><span class="text-4xl font-extrabold text-gray-900">$149</span><span class="text-gray-500 font-medium"> / month</span></div>
+                        <ul class="mt-6 space-y-4 text-gray-700 flex-grow">
+                            <li class="flex items-center"><svg class="w-5 h-5 accent-text mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Up to 75 New Leads Monthly</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 accent-text mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Priority Queue & Support</li>
+                        </ul>
+                        <button data-package="Monthly Pipeline" class="open-modal-btn mt-8 block w-full bg-white text-gray-800 text-center font-semibold py-3 rounded-lg border border-gray-800 hover:bg-gray-100 transition">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Growth Engine Section -->
+                <div id="growth-engine" class="mt-20 text-center fade-in-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The <span class="accent-text">Scanista Growth Engine</span></h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">A Spark List is the beginning. The Growth Engine is a suite of custom-built digital tools designed to engage your prospects and convert them into loyal customers.</p>
+                    <div class="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto text-left">
+                        <!-- Custom Websites -->
+                        <a href="#website-service" class="service-card bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                            <h3 class="text-2xl font-bold text-gray-900">Custom Websites & Shopify Development</h3>
+                            <p class="mt-4 text-gray-600">From elegant landing pages to high-converting Shopify stores with custom Liquid coding, I build the digital storefront your business deserves.</p>
+                        </a>
+                        <!-- Veo3 Videos -->
+                        <a href="#video-service" class="service-card bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                            <h3 class="text-2xl font-bold text-gray-900">AI-Powered Video Content (Veo3)</h3>
+                            <p class="mt-4 text-gray-600">Capture attention and tell your brand's story with stunning, cutting-edge AI-generated video content that sets you apart from the competition.</p>
+                        </a>
+                        <!-- Branded QR Codes -->
+                        <a href="#qr-service" class="service-card bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                            <h3 class="text-2xl font-bold text-gray-900">Branded QR Code Solutions</h3>
+                            <p class="mt-4 text-gray-600">Bridge the gap between your physical and digital marketing with custom-branded QR codes that drive real-world customers to your online funnels.</p>
+                        </a>
+                    </div>
+                     <button data-package="Scanista Growth Engine" class="open-modal-btn mt-12 inline-block bg-gray-800 text-white font-bold px-8 py-3 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105">Inquire About the Growth Engine</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Founder -->
+        <section id="about" class="py-20 fade-in-section bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                    <div class="md:w-1/3">
+                        <img src="https://i.postimg.cc/T3YfgGtW/Brittany-Campa-Profile-Orange.png" alt="Brittany Campa, Founder of Scanista" class="rounded-full shadow-2xl mx-auto w-64 h-64 md:w-96 md-h-96 object-cover border-8 border-white">
+                    </div>
+                    <div class="md:w-2/3 text-center md:text-left">
+                         <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Hi, I'm Brittany Campa.</h2>
+                         <h3 class="text-xl accent-text font-semibold mt-1">Your Growth Systems Architect</h3>
+                         <p class="mt-4 text-lg text-gray-600">As a Google AI Certified Founder and Digital Solutions Architect, my passion is building and deploying the custom digital tools small businesses need to run and expand in the modern marketing world. I manage the full product lifecycle, giving my clients a competitive edge.</p>
+                         <p class="mt-2 text-lg text-gray-600">When you partner with Scanista, you get a strategist who understands that the right data is the difference between stagnation and scale. My mission is to build you an unfair advantage. <span class="font-bold text-gray-800">Your win is my win.</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Architect's Journal (Authority Hub) -->
+        <section id="journal" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The Architect's Journal</h2>
+                    <p class="mt-4 text-lg text-gray-600">Insights on growth, technology, and strategy for ambitious business owners. A space to share the principles behind building a modern, resilient business.</p>
+                </div>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-2xl font-bold text-gray-900">Beyond the Template: Unlocking Shopify's Potential.</h3>
+                        <p class="mt-4 text-gray-600">A generic Shopify theme limits your brand. Discover custom-coded features that can enhance user experience, boost conversions, and make your store unforgettable.</p>
+                        <a href="#shopify-article" class="read-more-btn mt-6 inline-block font-semibold accent-text hover:text-gray-900">Read More &rarr;</a>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-2xl font-bold text-gray-900">The 8-Second Ad: Crafting a Marketing Asset with AI.</h3>
+                        <p class="mt-4 text-gray-600">An AI video is more than a clip; it's a strategic narrative. Learn how we build a complete story in a direct-response ad with custom branding and a clear call-to-action.</p>
+                        <a href="#ai-video-article" class="read-more-btn mt-6 inline-block font-semibold accent-text hover:text-gray-900">Read More &rarr;</a>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-2xl font-bold text-gray-900">The QR Code Renaissance: Bridging Physical & Digital.</h3>
+                        <p class="mt-4 text-gray-600">Turn your physical marketing into a digital lead machine. Learn how branded, trackable QR codes can transform your flyers and packaging into interactive funnels.</p>
+                        <a href="#qr-article" class="read-more-btn mt-6 inline-block font-semibold accent-text hover:text-gray-900">Read More &rarr;</a>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-2xl font-bold text-gray-900">The Architect's Funnel: Your Blueprint for Growth.</h3>
+                        <p class="mt-4 text-gray-600">A great lead list is useless without a system to convert it. This article breaks down the essential components of a modern sales funnel for automated, predictable growth.</p>
+                        <a href="#funnel-article" class="read-more-btn mt-6 inline-block font-semibold accent-text hover:text-gray-900">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lead Magnet Section -->
+        <section class="py-20 fade-in-section bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center bg-gray-800 text-white rounded-xl p-12 max-w-4xl mx-auto shadow-2xl">
+                    <h2 class="text-3xl md:text-4xl font-bold">Identify Your Most Profitable Customers. Instantly.</h2>
+                    <p class="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">Download my free guide, "The 5-Point Local Lead Checklist," and get the exact framework I use to uncover high-value prospects. It's the first step to building a smarter sales pipeline.</p>
+                    <form id="lead-magnet-form" action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="mt-8 flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                        <input type="hidden" name="_subject" value="New Lead Magnet Download!">
+                        <input type="email" name="email" id="lead-magnet-email" placeholder="Enter your email address" required class="w-full px-5 py-3 rounded-lg text-gray-900 focus:ring-orange-500 focus:border-orange-500">
+                        <button type="submit" class="w-full md:w-auto bg-orange-500 text-white font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-transform hover:scale-105">Download for Free</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inquiry Form Section -->
+        <section id="inquiry" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Let's Architect Your Growth</h2>
+                    <p class="mt-4 text-lg text-gray-600">Have a specific project in mind or need a custom solution? Fill out the form below, and I'll get back to you to schedule a complimentary strategy session.</p>
+                </div>
+
+                <div class="mt-12 max-w-2xl mx-auto">
+                    <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="bg-white rounded-xl p-8 space-y-6 border border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="full-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" name="full-name" id="full-name" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" name="email" id="email" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="company-name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                            <input type="text" name="company-name" id="company-name" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-700 mb-2">Service of Interest</label>
+                            <select id="service" name="service" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                                <option>Starter List</option>
+                                <option>Business Growth List</option>
+                                <option>Monthly Pipeline</option>
+                                <option>Custom Website Development</option>
+                                <option>Shopify Liquid Coding</option>
+                                <option>AI-Powered Video (Veo3)</option>
+                                <option>Branded QR Codes</option>
+                                <option>Scanista Growth Engine (Full Suite)</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Project Details</label>
+                            <textarea id="message" name="message" rows="4" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
+                                Send Inquiry
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold accent-text" style="color:#EA580C;">Scanista</h2>
+            <p class="mt-2 text-gray-400">Brittany Campa | Los Angeles, CA</p>
+            <div class="mt-4 flex justify-center space-x-6">
+                <a href="mailto:brittany@scanistaqr.com" class="text-gray-400 hover:text-white transition">Email</a>
+                <a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a>
+            </div>
+            <p class="mt-8 text-sm text-gray-500">&copy; 2025 Scanistaqr.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals Container -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 hidden">
+        
+        <!-- Inquiry Modal Content -->
+        <div id="inquiry-modal-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 space-y-6 w-full max-w-2xl transform transition-all opacity-0 -translate-y-4 hidden">
+             <div class="flex justify-between items-center">
+                <h2 class="text-3xl font-bold text-gray-900">Start Your Growth Journey</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <p class="text-gray-600">Please provide your details below to get started. I'll be in touch shortly to finalize the next steps.</p>
+            <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="modal-full-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" name="full-name" id="modal-full-name" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                    </div>
+                    <div>
+                        <label for="modal-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input type="email" name="email" id="modal-email" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label for="modal-company-name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                    <input type="text" name="company-name" id="modal-company-name" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                </div>
+                <div class="mt-6">
+                    <label for="modal-service" class="block text-sm font-medium text-gray-700 mb-2">Service of Interest</label>
+                    <input type="text" id="modal-service-display" readonly class="block w-full border-gray-300 rounded-lg shadow-sm bg-gray-100 text-gray-700 cursor-default">
+                    <input type="hidden" id="modal-service-hidden" name="service">
+                </div>
+                <div class="mt-6">
+                     <label for="modal-message" class="block text-sm font-medium text-gray-700 mb-2">Project Details (Optional)</label>
+                    <textarea id="modal-message" name="message" rows="3" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"></textarea>
+                </div>
+                <div class="mt-8">
+                    <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
+                        Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Shopify Article Modal Content -->
+        <div id="shopify-article-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
+             <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-900">Beyond the Template</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="prose max-w-none text-gray-600">
+                <p class="text-lg">Every ambitious e-commerce brand starts with a Shopify theme. It's a fantastic foundation—clean, functional, and reliable. But a foundation is not the finished building. Relying solely on a pre-built template means your business is operating within the same constraints as thousands of your competitors.</p>
+                <p>True market leaders don't just fit into a template; they build an experience. The key to unlocking this next level of brand identity and conversion power lies in <strong>custom Shopify Liquid coding</strong>.</p>
+                <p>This isn't about minor color changes. This is about architecting a unique, high-performance digital storefront that reflects the quality of your brand and persuades customers to convert. Below are three powerful examples of how custom coding can transform your store from a generic template into an unforgettable brand experience.</p>
+                
+                <hr class="my-8">
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">1. The Interactive Product Builder: From Passive Browsing to Active Creation</h3>
+                <p><strong>The Problem:</strong> Standard product pages are static. Customers scroll through photos and select from dropdown menus. It's a passive experience that does little to engage them or showcase the unique customizability of your products.</p>
+                <p><strong>The Architectural Solution:</strong> A custom-coded <strong>Interactive Product Builder</strong>. Imagine a customer designing their own product in real-time on your website. They could:</p>
+                <ul>
+                    <li>Select components and see a live visual update of the product they're creating.</li>
+                    <li>Get a real-time price quote that adjusts with each new feature.</li>
+                    <li>Save their custom configuration to a wishlist or share it with friends.</li>
+                </ul>
+                <p><strong>The Result:</strong> You transform the shopping experience from a simple transaction into a creative, engaging journey. This deep level of interaction builds a powerful sense of ownership before the customer even adds the product to their cart, dramatically increasing conversion rates for customizable goods.</p>
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">2. The Dynamic "Shop the Look" Gallery: Creating a Story, Not Just a Catalog</h3>
+                <p><strong>The Problem:</strong> Your product photography is stunning, but a standard gallery forces customers to hunt for the individual items featured in your lifestyle shots. This friction leads to lost sales and a disconnected brand story.</p>
+                <p><strong>The Architectural Solution:</strong> A dynamic, custom-coded <strong>"Shop the Look" Gallery</strong>. In this immersive experience, customers view your beautiful lifestyle images, and when they hover over an item in the photo, a pop-up appears with the product name, price, and an "Add to Cart" button.</p>
+                <p><strong>The Result:</strong> You seamlessly bridge the gap between inspiration and purchase. Customers can instantly buy the exact products that caught their eye, increasing your average order value and creating a sophisticated, editorial feel that elevates your brand far above the competition.</p>
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">3. The Intelligent Upsell & Cross-Sell Engine: Engineering a Higher Cart Value</h3>
+                <p><strong>The Problem:</strong> Basic Shopify apps offer generic upsell suggestions ("Customers also bought..."). This often feels impersonal and can miss key opportunities to present relevant, high-margin add-ons.</p>
+                <p><strong>The Architectural Solution:</strong> An <strong>Intelligent Upsell Engine</strong> built with custom Liquid logic. This system goes beyond simple suggestions. It can be programmed to:</p>
+                <ul>
+                    <li>Offer specific accessories that are only compatible with the item in the cart.</li>
+                    <li>Suggest a high-margin "bundle and save" deal only when a specific combination of products is present.</li>
+                    <li>Present a one-time offer for a related digital product (like a warranty or a course) directly on the cart page.</li>
+                </ul>
+                <p><strong>The Result:</strong> You move from hopeful suggestions to strategic, data-driven offers that feel genuinely helpful to the customer. This level of personalization significantly increases your average order value and customer lifetime value.</p>
+                
+                <hr class="my-8">
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">From Template to Flagship Store</h3>
+                <p>A template gets your business online. Custom architecture turns it into a flagship. These are just a few examples of how strategic Liquid coding can build a moat around your brand, creating a digital experience that your competitors simply cannot replicate with an off-the-shelf theme.</p>
+                <p class="font-semibold">When you're ready to build a truly unique and high-converting brand experience, the architect is here to help.</p>
+
+                <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                    <p class="font-bold">Brittany Campa</p>
+                    <p class="accent-text">Growth Architect, Scanista</p>
+                    <p><a href="mailto:brittany@scanistaqr.com" class="text-gray-600 hover:underline">brittany@scanistaqr.com</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI Video Article Modal Content -->
+        <div id="ai-video-article-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
+             <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-900">The 8-Second Ad</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="prose max-w-none text-gray-600">
+                <p class="text-lg">The rise of AI video tools like Veo3 is revolutionary. The ability to generate stunning visuals from a simple prompt is a game-changer. However, in a saturated social media landscape, a beautiful clip is not enough. A clip is a commodity; a strategic ad is an asset.</p>
+                <p>A true marketing asset doesn't just look good; it performs. It tells a story, integrates your brand, and drives a specific action. This is the difference between pressing a "generate" button and architecting a complete, direct-response ad. Here’s a look at the strategic framework behind crafting an 8-second ad that actually grows your business.</p>
+                
+                <hr class="my-8">
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">1. The Strategic Narrative: A Story in 8 Seconds</h3>
+                <p><strong>The Mistake:</strong> A generic AI clip has no story. It's a sequence of images without a purpose.</p>
+                <p><strong>The Architectural Solution:</strong> We build a complete narrative arc, even in just a few seconds. This is the foundation of an effective ad:</p>
+                <ul>
+                    <li><strong>The Problem:</strong> The video opens by showing the customer's pain point (e.g., a desk swamped in disorganized papers).</li>
+                    <li><strong>The Solution:</strong> The character discovers your brand as the answer (e.g., they scan a QR code on their phone, revealing the Scanista platform).</li>
+                    <li><strong>The Result:</strong> The video ends by showing the desired outcome (e.g., the character is now calm, happy, and in control, with an organized digital interface).</li>
+                </ul>
+                <p>This isn't a random sequence; it's a psychologically compelling story that guides the viewer from a pain they recognize to a solution you provide.</p>
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">2. Deep Brand Integration: Making It Unmistakably Yours</h3>
+                <p><strong>The Mistake:</strong> A generic clip could be for any brand. It lacks a unique identity.</p>
+                <p><strong>The Architectural Solution:</strong> We meticulously weave your brand into the fabric of the video. This goes far beyond just adding a logo at the end. It includes:</p>
+                <ul>
+                    <li><strong>Custom Brand Assets:</strong> Integrating your logo, brand colors, and specific user interface mockups directly into the video scenes.</li>
+                    <li><strong>Post-Production Compositing:</strong> This is the expert work of editing your app's screen onto the phone in the video, making the interaction look real and seamless.</li>
+                    <li><strong>Targeted Copy & Voiceover:</strong> The on-screen text ("Automate. Track. Grow.") is a direct value proposition, and the custom voiceover ("Get you a marketing bestie like Scanista. Period.") is scripted to match your brand's unique tone and personality.</li>
+                </ul>
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">3. The Direct Call-to-Action (CTA): An Ad That Asks for the Sale</h3>
+                <p><strong>The Mistake:</strong> A generic clip inspires, but it doesn't instruct. It gives the viewer nowhere to go.</p>
+                <p><strong>The Architectural Solution:</strong> An effective ad always has a clear, direct call-to-action. We build this directly into the final frames of the video, including your Website URL and Contact Information.</p>
+                <p>This transforms the video from a piece of passive content into a direct-response ad. Its entire purpose is to generate leads and drive traffic to your sales funnel. It's not just built to be watched; it's built to convert.</p>
+                
+                <hr class="my-8">
+
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">From Commodity to Custom-Built Asset</h3>
+                <p>Anyone can generate a clip. But an architect builds a campaign. By integrating a strategic narrative, deep brand elements, and a direct call-to-action, we transform a simple AI video into a complete, high-performance marketing asset. It's a tool that is custom-built from the ground up to solve a specific customer problem and present your brand as the only logical solution.</p>
+                <p class="font-semibold">When you're ready to move beyond generic clips and invest in strategic, AI-powered advertising, the architect is here to help.</p>
+
+                <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                    <p class="font-bold">Brittany Campa</p>
+                    <p class="accent-text">Growth Architect, Scanista</p>
+                    <p><a href="mailto:brittany@scanistaqr.com" class="text-gray-600 hover:underline">brittany@scanistaqr.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Service Modal Content -->
+        <div id="qr-article-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
+             <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-900">The QR Code Renaissance</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="prose max-w-none text-gray-600">
+                <p class="text-lg">In today's market, the line between physical and digital is blurring. A customer might see your flyer, your truck, or your product packaging and be interested—but how do you convert that fleeting moment of real-world interest into measurable, online engagement? The answer is a strategically implemented, branded QR code.</p>
+                <p>This isn't about slapping a generic black and white square on your marketing. It's about creating a seamless, on-brand bridge that guides customers exactly where you want them to go.</p>
+                <hr class="my-8">
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">Beyond the Link: The Architect's Approach</h3>
+                <p><strong>1. Custom Branded Design:</strong> We design QR codes that are an extension of your brand, incorporating your logo, colors, and style. A beautiful QR code is more trustworthy and gets significantly more scans.</p>
+                <p><strong>2. Dynamic & Trackable Funnels:</strong> Our QR codes are dynamic, meaning you can change the destination link anytime without reprinting your materials. More importantly, we track every scan, giving you invaluable data on which of your physical marketing efforts are driving the most traffic.</p>
+                <p><strong>3. Strategic Implementation:</strong> We work with you to identify the most high-impact places to use your QR codes, from business cards and event banners to product packaging and restaurant menus. Each code is a gateway to a specific action—a lead magnet download, a special offer, or a direct link to purchase.</p>
+                <p class="font-semibold">Stop leaving opportunities on the table. Let's build the bridge between your physical presence and your digital growth engine.</p>
+                 <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                    <p class="font-bold">Brittany Campa</p>
+                    <p class="accent-text">Growth Architect, Scanista</p>
+                    <p><a href="mailto:brittany@scanistaqr.com" class="text-gray-600 hover:underline">brittany@scanistaqr.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Funnel Article Modal Content -->
+        <div id="funnel-article-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
+             <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-900">The Architect's Funnel</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="prose max-w-none text-gray-600">
+                <p class="text-lg">A high-quality lead list is the fuel for your business, but fuel is useless without an engine. A modern sales funnel is that engine—a system designed to attract, engage, and convert your ideal prospects into loyal customers, often on autopilot.</p>
+                <p>As a Growth Architect, I don't just deliver leads; I help you build the systems to handle them. This is about moving from manual, inconsistent outreach to an automated, predictable process for growth.</p>
+                <hr class="my-8">
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">The Blueprint for a Modern Funnel</h3>
+                <p><strong>1. The Hook (Lead Magnet):</strong> It starts with providing immense value upfront. Our "5-Point Checklist" is a perfect example. We attract prospects by solving a small part of their problem for free, earning their trust and attention.</p>
+                <p><strong>2. The Nurture Sequence (Automation):</strong> Once a lead is in your system, an automated email sequence takes over. This isn't a sales pitch; it's a series of high-value touchpoints that educate your prospect, build your authority, and keep your brand top-of-mind.</p>
+                <p><strong>3. The Conversion Event (The Offer):</strong> Only after you've built trust and demonstrated expertise does the funnel present a clear, compelling offer. This could be an invitation to a strategy call, a direct link to purchase a "Starter List," or a special offer for your Growth Engine services.</p>
+                <p class="font-semibold">Stop chasing individual leads. Let's build a system that attracts and converts them for you.</p>
+                 <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                    <p class="font-bold">Brittany Campa</p>
+                    <p class="accent-text">Growth Architect, Scanista</p>
+                    <p><a href="mailto:brittany@scanistaqr.com" class="text-gray-600 hover:underline">brittany@scanistaqr.com</a></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Simple mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = document.querySelectorAll('#mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Fade-in on scroll
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Modal Logic
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const inquiryModalContent = document.getElementById('inquiry-modal-content');
+        const shopifyArticleContent = document.getElementById('shopify-article-content');
+        const aiVideoArticleContent = document.getElementById('ai-video-article-content');
+        const qrServiceContent = document.getElementById('qr-article-content');
+        const funnelArticleContent = document.getElementById('funnel-article-content');
+        const websiteServiceContent = document.getElementById('website-service-content');
+        
+        const openModalBtns = document.querySelectorAll('.open-modal-btn');
+        const readMoreBtns = document.querySelectorAll('.read-more-btn');
+        const serviceCardBtns = document.querySelectorAll('.service-card');
+        const closeModalBtns = document.querySelectorAll('.close-modal-btn');
+
+        const modalServiceDisplay = document.getElementById('modal-service-display');
+        const modalServiceHidden = document.getElementById('modal-service-hidden');
+        const allModals = document.querySelectorAll('.modal-box');
+
+        const openModal = (contentToShow, packageName) => {
+            // Hide all content first
+            allModals.forEach(modal => modal.classList.add('hidden'));
+
+            // Show the correct content
+            contentToShow.classList.remove('hidden');
+
+            // If it's the inquiry form, pre-fill the service
+            if (contentToShow === inquiryModalContent && packageName) {
+                let formPackage = packageName;
+                if (packageName === "Scanista Growth Engine") {
+                    formPackage = "Scanista Growth Engine (Full Suite)";
+                }
+                modalServiceDisplay.value = formPackage;
+                modalServiceHidden.value = formPackage;
+            }
+            
+            modalBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                contentToShow.classList.add('opacity-100', 'translate-y-0');
+                contentToShow.classList.remove('opacity-0', '-translate-y-4');
+            }, 50);
+        };
+
+        const closeModal = () => {
+            const visibleContent = document.querySelector('.modal-box:not(.hidden)');
+            if (visibleContent) {
+                visibleContent.classList.remove('opacity-100', 'translate-y-0');
+                visibleContent.classList.add('opacity-0', '-translate-y-4');
+            }
+            setTimeout(() => {
+                modalBackdrop.classList.add('hidden');
+            }, 300);
+        };
+        
+        openModalBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const packageName = btn.dataset.package;
+                openModal(inquiryModalContent, packageName);
+            });
+        });
+
+        readMoreBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const articleId = btn.getAttribute('href');
+                if (articleId === '#shopify-article') {
+                    openModal(shopifyArticleContent);
+                } else if (articleId === '#ai-video-article') {
+                    openModal(aiVideoArticleContent);
+                } else if (articleId === '#qr-article') {
+                    openModal(qrServiceContent);
+                } else if (articleId === '#funnel-article') {
+                    openModal(funnelArticleContent);
+                }
+            });
+        });
+
+        serviceCardBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const serviceId = btn.getAttribute('href');
+                if (serviceId === '#website-service') {
+                    openModal(websiteServiceContent);
+                } else if (serviceId === '#video-service') {
+                    openModal(aiVideoArticleContent);
+                } else if (serviceId === '#qr-service') {
+                    openModal(qrServiceContent);
+                }
+            });
+        });
+
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', closeModal);
+        });
+
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) {
+                closeModal();
+            }
+        });
+        
+        // Lead Magnet Form Handler
+        const leadMagnetForm = document.getElementById('lead-magnet-form');
+        leadMagnetForm.addEventListener('submit', function(e) {
+            // The form will submit normally to Formsubmit.co
+        });
+
+        // Dynamic text scaling in modals
+        const animateOnScroll = (container) => {
+            const content = container.querySelector('.prose');
+            if (!content) return;
+
+            const children = Array.from(content.children);
+
+            container.addEventListener('scroll', () => {
+                const viewportCenter = container.scrollTop + container.clientHeight / 2;
+
+                children.forEach(child => {
+                    const childCenter = child.offsetTop + child.offsetHeight / 2;
+                    const distance = Math.abs(viewportCenter - childCenter);
+                    
+                    const maxDistance = container.clientHeight / 2;
+                    
+                    let scale = 1 - (distance / maxDistance) * 0.1; 
+                    scale = Math.max(0.9, Math.min(1, scale)); 
+
+                    child.style.transform = `scale(${scale})`;
+                });
+            });
+             // Initial call to set states
+            setTimeout(() => container.dispatchEvent(new Event('scroll')), 100);
+        };
+        
+        allModals.forEach(modal => {
+             if(modal.id !== 'inquiry-modal-content') {
+                 animateOnScroll(modal);
+             }
+        });
+
+    </script>
+</body>
+</html>
+

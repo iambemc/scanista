@@ -47,6 +47,19 @@
             display: block;
             transition: all 0.3s ease-in-out;
         }
+        /* Styles for Growth Audit */
+        .audit-step {
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .audit-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .audit-btn:hover {
+            transform: scale(1.05);
+        }
+        .progress-bar-fill {
+            transition: width 0.4s ease-in-out;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -55,15 +68,17 @@
     <header id="home" class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <h1 class="text-2xl font-bold accent-text">Scanista</h1>
-            <nav class="hidden md:flex space-x-8 items-center">
-                <a href="#services" class="text-gray-600 hover:text-gray-900 transition-colors">Services</a>
-                <a href="#process" class="text-gray-600 hover:text-gray-900 transition-colors">Process</a>
+            <nav class="hidden md:flex space-x-6 items-center">
+                <a href="#services" class="text-gray-600 hover:text-gray-900 transition-colors">Spark Lists</a>
+                <a href="#website-service" class="nav-modal-btn text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Web Dev</a>
+                <a href="#veo3-studio" class="nav-modal-btn text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Veo3 Studio</a>
+                <a href="#qr-service" class="nav-modal-btn text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">QR Codes</a>
                 <a href="#journal" class="text-gray-600 hover:text-gray-900 transition-colors">Insights</a>
                 <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors">About</a>
                 <a href="#inquiry" class="text-gray-600 hover:text-gray-900 transition-colors">Contact</a>
             </nav>
             <a href="#services" class="hidden md:inline-block bg-gray-800 text-white font-semibold px-5 py-2 rounded-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow">
-                Begin Your Growth
+                Get Started
             </a>
             <button id="mobile-menu-button" class="md:hidden text-gray-800">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -73,8 +88,10 @@
         </div>
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-white/95">
-            <a href="#services" class="block py-2 text-gray-600 hover:text-gray-900">Services</a>
-            <a href="#process" class="block py-2 text-gray-600 hover:text-gray-900">Process</a>
+            <a href="#services" class="block py-2 text-gray-600 hover:text-gray-900">Spark Lists</a>
+            <a href="#website-service" class="nav-modal-btn block py-2 text-gray-600 hover:text-gray-900 cursor-pointer">Web Dev</a>
+            <a href="#veo3-studio" class="nav-modal-btn block py-2 text-gray-600 hover:text-gray-900 cursor-pointer">Veo3 Studio</a>
+            <a href="#qr-service" class="nav-modal-btn block py-2 text-gray-600 hover:text-gray-900 cursor-pointer">QR Codes</a>
             <a href="#journal" class="block py-2 text-gray-600 hover:text-gray-900">Insights</a>
             <a href="#about" class="block py-2 text-gray-600 hover:text-gray-900">About</a>
             <a href="#inquiry" class="block py-2 text-gray-600 hover:text-gray-900">Contact</a>
@@ -105,11 +122,90 @@
             </div>
         </section>
 
-        <!-- Problem Section -->
+        <!-- Interactive Growth Audit Section -->
         <section class="py-20 fade-in-section">
-            <div class="container mx-auto px-6 text-center max-w-3xl">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Searching for a Signal in the Noise</h2>
-                <p class="mt-4 text-lg text-gray-600">The modern market is saturated. Your time, your most valuable asset, is spent chasing leads with no buying intent, navigating outdated data, and facing a stalled sales pipeline. This isn't just inefficient—it's disheartening.</p>
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Architect Your Growth Blueprint</h2>
+                    <p class="mt-4 text-lg text-gray-600">This complimentary 3-step diagnostic will pinpoint your greatest opportunity and map the first steps toward scalable growth.</p>
+                </div>
+                <div id="growth-audit" class="mt-12 max-w-2xl mx-auto bg-white p-8 rounded-xl border border-gray-200 shadow-lg relative overflow-hidden">
+                    <div id="audit-form-container">
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
+                            <div id="progress-bar" class="bg-orange-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Step 1 -->
+                        <div id="step-1" class="audit-step">
+                            <h3 class="text-2xl font-bold text-gray-800">1. How would you describe your current lead generation process?</h3>
+                            <div class="mt-6 space-y-4">
+                                <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Manual & Time-Consuming">
+                                    <span class="font-semibold">Manual & Time-Consuming.</span> We spend hours searching, with inconsistent results.
+                                </button>
+                                 <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Somewhat Automated">
+                                    <span class="font-semibold">Somewhat Automated.</span> We have some systems, but the lead quality is often low.
+                                </button>
+                                 <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Optimized & Efficient">
+                                    <span class="font-semibold">Optimized & Efficient.</span> We have a reliable system for generating high-quality leads.
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div id="step-2" class="audit-step hidden opacity-0">
+                            <h3 class="text-2xl font-bold text-gray-800">2. Does your website effectively convert new visitors into customers?</h3>
+                            <div class="mt-6 space-y-4">
+                                <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Needs Improvement">
+                                    <span class="font-semibold">Needs Improvement.</span> It's outdated or doesn't generate many inquiries.
+                                </button>
+                                 <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="It's Okay">
+                                    <span class="font-semibold">It's Okay.</span> It looks nice, but we're not sure if it's actually driving growth.
+                                </button>
+                                 <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="High-Performing">
+                                    <span class="font-semibold">High-Performing.</span> It's a well-oiled machine for converting traffic.
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div id="step-3" class="audit-step hidden opacity-0">
+                            <h3 class="text-2xl font-bold text-gray-800">3. Are you using modern tools like AI video to capture attention?</h3>
+                             <div class="mt-6 space-y-4">
+                                <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Not at All">
+                                    <span class="font-semibold">Not at All.</span> We're not sure where to start with AI or advanced marketing tools.
+                                </button>
+                                 <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Experimenting a Little">
+                                    <span class="font-semibold">Experimenting a Little.</span> We've tried a few things, but without a clear strategy.
+                                </button>
+                                 <button class="audit-btn w-full text-left p-4 border border-gray-300 rounded-lg hover:border-orange-500 hover:bg-orange-50" data-answer="Fully Integrated">
+                                    <span class="font-semibold">Fully Integrated.</span> We consistently use advanced tools as part of our marketing.
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Result Step -->
+                        <div id="step-4" class="audit-step hidden opacity-0">
+                             <h3 class="text-2xl font-bold text-gray-800">Your growth blueprint is ready.</h3>
+                             <p class="mt-4 text-gray-600">Enter your email to receive your personalized growth score and a diagnosis of your biggest opportunity.</p>
+                             <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="mt-6 form-with-thank-you">
+                                <input type="hidden" name="_subject" value="New Growth Audit Submission!">
+                                <input type="hidden" name="Lead Gen Process" id="audit-answer-1">
+                                <input type="hidden" name="Website Conversion" id="audit-answer-2">
+                                <input type="hidden" name="Marketing Tools Usage" id="audit-answer-3">
+                                
+                                <div class="flex flex-col md:flex-row gap-4">
+                                    <input type="email" name="email" placeholder="Enter your email address" required class="w-full px-5 py-3 rounded-lg border-gray-300 focus:ring-orange-500 focus:border-orange-500">
+                                    <button type="submit" class="w-full md:w-auto bg-gray-800 text-white font-bold px-8 py-3 rounded-lg hover:bg-gray-900 transition-transform hover:scale-105">Get My Score</button>
+                                </div>
+                             </form>
+                        </div>
+                    </div>
+                    <div id="audit-thank-you" class="hidden text-center p-8">
+                        <h3 class="text-2xl font-bold text-gray-800">Thank You!</h3>
+                        <p class="mt-4 text-gray-600">Your audit has been submitted. I will be in touch shortly with your personalized growth blueprint.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -192,35 +288,20 @@
                         <button data-package="Monthly Pipeline" class="open-modal-btn mt-8 block w-full bg-white text-gray-800 text-center font-semibold py-3 rounded-lg border border-gray-800 hover:bg-gray-100 transition">Get Started</button>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Growth Engine Section -->
-                <div id="growth-engine" class="mt-20 text-center fade-in-section">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The <span class="accent-text">Scanista Growth Engine</span></h2>
-                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">A Spark List is the beginning. The Growth Engine is a suite of custom-built digital tools designed to engage your prospects and convert them into loyal customers.</p>
-                    <div class="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto text-left">
-                        <!-- Custom Websites -->
-                        <a href="#website-service" class="service-card bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
-                            <h3 class="text-2xl font-bold text-gray-900">Custom Websites & Shopify Development</h3>
-                            <p class="mt-4 text-gray-600">From elegant landing pages to high-converting Shopify stores with custom Liquid coding, I build the digital storefront your business deserves.</p>
-                        </a>
-                        <!-- Veo3 Videos -->
-                        <a href="#video-service" class="service-card bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
-                            <h3 class="text-2xl font-bold text-gray-900">AI-Powered Video Content (Veo3)</h3>
-                            <p class="mt-4 text-gray-600">Capture attention and tell your brand's story with stunning, cutting-edge AI-generated video content that sets you apart from the competition.</p>
-                        </a>
-                        <!-- Branded QR Codes -->
-                        <a href="#qr-service" class="service-card bg-white p-8 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow">
-                            <h3 class="text-2xl font-bold text-gray-900">Branded QR Code Solutions</h3>
-                            <p class="mt-4 text-gray-600">Bridge the gap between your physical and digital marketing with custom-branded QR codes that drive real-world customers to your online funnels.</p>
-                        </a>
-                    </div>
-                     <button data-package="Scanista Growth Engine" class="open-modal-btn mt-12 inline-block bg-gray-800 text-white font-bold px-8 py-3 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105">Inquire About the Growth Engine</button>
-                </div>
+        <!-- Growth Engine Section -->
+        <section id="growth-engine" class="py-20 bg-white text-center fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The <span class="accent-text">Scanista Growth Engine</span></h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">A Spark List is the beginning. The Growth Engine is my comprehensive suite of services where I architect and build the custom digital tools you need to engage prospects and convert them into loyal customers. For a detailed look at these services, please explore the dedicated tabs in the main navigation.</p>
+                 <button data-package="Scanista Growth Engine" class="open-modal-btn mt-12 inline-block bg-gray-800 text-white font-bold px-8 py-3 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105">Inquire About the Full Suite</button>
             </div>
         </section>
 
         <!-- About Founder -->
-        <section id="about" class="py-20 fade-in-section bg-white">
+        <section id="about" class="py-20 fade-in-section">
             <div class="container mx-auto px-6">
                 <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
                     <div class="md:w-1/3">
@@ -237,7 +318,7 @@
         </section>
 
         <!-- The Architect's Journal (Authority Hub) -->
-        <section id="journal" class="py-20 fade-in-section">
+        <section id="journal" class="py-20 fade-in-section bg-white">
             <div class="container mx-auto px-6">
                 <div class="text-center max-w-3xl mx-auto">
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The Architect's Journal</h2>
@@ -274,11 +355,16 @@
                 <div class="text-center bg-gray-800 text-white rounded-xl p-12 max-w-4xl mx-auto shadow-2xl">
                     <h2 class="text-3xl md:text-4xl font-bold">Identify Your Most Profitable Customers. Instantly.</h2>
                     <p class="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">Download my free guide, "The 5-Point Local Lead Checklist," and get the exact framework I use to uncover high-value prospects. It's the first step to building a smarter sales pipeline.</p>
-                    <form id="lead-magnet-form" action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="mt-8 flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
-                        <input type="hidden" name="_subject" value="New Lead Magnet Download!">
-                        <input type="email" name="email" id="lead-magnet-email" placeholder="Enter your email address" required class="w-full px-5 py-3 rounded-lg text-gray-900 focus:ring-orange-500 focus:border-orange-500">
-                        <button type="submit" class="w-full md:w-auto bg-orange-500 text-white font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-transform hover:scale-105">Download for Free</button>
-                    </form>
+                    <div id="lead-magnet-container" class="relative">
+                        <form id="lead-magnet-form" action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="mt-8 flex flex-col md:flex-row gap-4 max-w-lg mx-auto form-with-thank-you">
+                            <input type="hidden" name="_subject" value="New Lead Magnet Download!">
+                            <input type="email" name="email" id="lead-magnet-email" placeholder="Enter your email address" required class="w-full px-5 py-3 rounded-lg text-gray-900 focus:ring-orange-500 focus:border-orange-500">
+                            <button type="submit" class="w-full md:w-auto bg-orange-500 text-white font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-transform hover:scale-105">Download for Free</button>
+                        </form>
+                        <div id="lead-magnet-thank-you" class="hidden absolute inset-0 bg-gray-800 flex items-center justify-center">
+                             <p class="text-lg text-white">Thank you! Your guide is on its way.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -292,45 +378,53 @@
                 </div>
 
                 <div class="mt-12 max-w-2xl mx-auto">
-                    <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="bg-white rounded-xl p-8 space-y-6 border border-gray-200">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label for="full-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-                                <input type="text" name="full-name" id="full-name" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                    <div id="main-inquiry-container" class="relative">
+                        <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="bg-white rounded-xl p-8 space-y-6 border border-gray-200 form-with-thank-you">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="full-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" name="full-name" id="full-name" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" name="email" id="email" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                                </div>
                             </div>
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                                <input type="email" name="email" id="email" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                                <label for="company-name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                                <input type="text" name="company-name" id="company-name" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-sm font-medium text-gray-700 mb-2">Service of Interest</label>
+                                <select id="service" name="service" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                                    <option>Starter List</option>
+                                    <option>Business Growth List</option>
+                                    <option>Monthly Pipeline</option>
+                                    <option>Custom Website Development</option>
+                                    <option>Shopify Liquid Coding</option>
+                                    <option>AI-Powered Video (Veo3)</option>
+                                    <option>Branded QR Codes</option>
+                                    <option>Scanista Growth Engine (Full Suite)</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Project Details</label>
+                                <textarea id="message" name="message" rows="4" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
+                                    Send Inquiry
+                                </button>
+                            </div>
+                        </form>
+                        <div id="main-inquiry-thank-you" class="hidden absolute inset-0 bg-white flex items-center justify-center p-8 rounded-xl">
+                            <div class="text-center">
+                                <h3 class="text-2xl font-bold text-gray-800">Thank You!</h3>
+                                <p class="mt-4 text-gray-600">Your inquiry has been sent. I will be in touch with you shortly.</p>
                             </div>
                         </div>
-                        <div>
-                            <label for="company-name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
-                            <input type="text" name="company-name" id="company-name" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
-                        </div>
-                        <div>
-                            <label for="service" class="block text-sm font-medium text-gray-700 mb-2">Service of Interest</label>
-                            <select id="service" name="service" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
-                                <option>Starter List</option>
-                                <option>Business Growth List</option>
-                                <option>Monthly Pipeline</option>
-                                <option>Custom Website Development</option>
-                                <option>Shopify Liquid Coding</option>
-                                <option>AI-Powered Video (Veo3)</option>
-                                <option>Branded QR Codes</option>
-                                <option>Scanista Growth Engine (Full Suite)</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Project Details</label>
-                            <textarea id="message" name="message" rows="4" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"></textarea>
-                        </div>
-                        <div>
-                            <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
-                                Send Inquiry
-                            </button>
-                        </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -346,6 +440,10 @@
                 <a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a>
             </div>
             <p class="mt-8 text-sm text-gray-500">&copy; 2025 Scanistaqr.com. All rights reserved.</p>
+            <p class="mt-4 text-xs text-gray-600">
+                Designed and Created by Scanista AI. If you want one made for you contact 
+                <a href="mailto:brittany@scanistaqr.com" class="underline hover:text-gray-400">brittany@scanistaqr.com</a>
+            </p>
         </div>
     </footer>
 
@@ -359,36 +457,44 @@
                 <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
             </div>
             <p class="text-gray-600">Please provide your details below to get started. I'll be in touch shortly to finalize the next steps.</p>
-            <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label for="modal-full-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-                        <input type="text" name="full-name" id="modal-full-name" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+            <div class="relative">
+                <form action="https://formsubmit.co/brittany@scanistaqr.com" method="POST" class="form-with-thank-you">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="modal-full-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" name="full-name" id="modal-full-name" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                        <div>
+                            <label for="modal-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" name="email" id="modal-email" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                        </div>
                     </div>
-                    <div>
-                        <label for="modal-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                        <input type="email" name="email" id="modal-email" required class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                    <div class="mt-6">
+                        <label for="modal-company-name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                        <input type="text" name="company-name" id="modal-company-name" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
+                    </div>
+                    <div class="mt-6">
+                        <label for="modal-service" class="block text-sm font-medium text-gray-700 mb-2">Service of Interest</label>
+                        <input type="text" id="modal-service-display" readonly class="block w-full border-gray-300 rounded-lg shadow-sm bg-gray-100 text-gray-700 cursor-default">
+                        <input type="hidden" id="modal-service-hidden" name="service">
+                    </div>
+                    <div class="mt-6">
+                         <label for="modal-message" class="block text-sm font-medium text-gray-700 mb-2">Project Details (Optional)</label>
+                        <textarea id="modal-message" name="message" rows="3" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"></textarea>
+                    </div>
+                    <div class="mt-8">
+                        <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
+                            Submit Inquiry
+                        </button>
+                    </div>
+                </form>
+                <div class="modal-thank-you hidden absolute inset-0 bg-white flex items-center justify-center p-8 rounded-xl">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800">Thank You!</h3>
+                        <p class="mt-4 text-gray-600">Your inquiry has been sent. I will be in touch with you shortly.</p>
                     </div>
                 </div>
-                <div class="mt-6">
-                    <label for="modal-company-name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
-                    <input type="text" name="company-name" id="modal-company-name" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500">
-                </div>
-                <div class="mt-6">
-                    <label for="modal-service" class="block text-sm font-medium text-gray-700 mb-2">Service of Interest</label>
-                    <input type="text" id="modal-service-display" readonly class="block w-full border-gray-300 rounded-lg shadow-sm bg-gray-100 text-gray-700 cursor-default">
-                    <input type="hidden" id="modal-service-hidden" name="service">
-                </div>
-                <div class="mt-6">
-                     <label for="modal-message" class="block text-sm font-medium text-gray-700 mb-2">Project Details (Optional)</label>
-                    <textarea id="modal-message" name="message" rows="3" class="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"></textarea>
-                </div>
-                <div class="mt-8">
-                    <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-900 transition-transform hover:scale-105 shadow-lg">
-                        Submit Inquiry
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
 
         <!-- Shopify Article Modal Content -->
@@ -443,10 +549,10 @@
             </div>
         </div>
         
-        <!-- AI Video Article Modal Content -->
-        <div id="ai-video-article-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
+        <!-- AI Video Article Modal Content (Veo3 Studio) -->
+        <div id="veo3-studio-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
              <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
-                <h2 class="text-3xl font-bold text-gray-900">The 8-Second Ad</h2>
+                <h2 class="text-3xl font-bold text-gray-900">The Scanista Veo3 Studio</h2>
                 <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
             </div>
             <div class="prose max-w-none text-gray-600">
@@ -539,6 +645,29 @@
             </div>
         </div>
 
+        <!-- Website Service Modal Content -->
+        <div id="website-service-content" class="modal-box bg-white rounded-xl shadow-2xl p-8 w-full max-w-3xl transform transition-all opacity-0 -translate-y-4 hidden h-[90vh] overflow-y-auto">
+             <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-900">Custom Web & Shopify Development</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="prose max-w-none text-gray-600">
+                <p class="text-lg">Your website is your digital flagship store. It's often the first impression a high-value lead will have of your brand. A generic, slow, or confusing website isn't just a missed opportunity; it's a liability that actively turns potential customers away.</p>
+                <p>As a Growth Architect, I build more than websites; I build digital experiences designed for one purpose: to convert visitors into customers. Whether it's an elegant informational site or a high-performance Shopify store, my approach is rooted in strategy and executed with precision.</p>
+                <hr class="my-8">
+                <h3 class="text-2xl font-bold text-gray-900 mt-8">My Architectural Philosophy</h3>
+                <p><strong>1. Strategy First, Design Second:</strong> Before a single line of code is written, we define the website's core objective. Is it to capture leads? Drive e-commerce sales? Book appointments? Every design decision is made to serve that primary goal.</p>
+                <p><strong>2. Conversion-Focused Design:</strong> I create clean, intuitive user interfaces that guide visitors effortlessly towards the desired action. This includes clear calls-to-action, logical navigation, and a seamless mobile experience.</p>
+                <p><strong>3. Shopify as a Platform, Not a Template:</strong> For e-commerce clients, I specialize in custom Shopify Liquid coding. This allows us to build unique features far beyond the limitations of a standard theme, such as interactive product builders and dynamic galleries, creating a truly unforgettable brand experience.</p>
+                <p class="font-semibold">Your website should be your most effective salesperson. Let's architect a digital storefront that works as hard as you do.</p>
+                 <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                    <p class="font-bold">Brittany Campa</p>
+                    <p class="accent-text">Growth Architect, Scanista</p>
+                    <p><a href="mailto:brittany@scanistaqr.com" class="text-gray-600 hover:underline">brittany@scanistaqr.com</a></p>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -580,28 +709,28 @@
         const qrServiceContent = document.getElementById('qr-article-content');
         const funnelArticleContent = document.getElementById('funnel-article-content');
         const websiteServiceContent = document.getElementById('website-service-content');
+        const veo3StudioContent = document.getElementById('veo3-studio-content');
         
         const openModalBtns = document.querySelectorAll('.open-modal-btn');
         const readMoreBtns = document.querySelectorAll('.read-more-btn');
         const serviceCardBtns = document.querySelectorAll('.service-card');
         const closeModalBtns = document.querySelectorAll('.close-modal-btn');
+        const navModalBtns = document.querySelectorAll('.nav-modal-btn');
 
         const modalServiceDisplay = document.getElementById('modal-service-display');
         const modalServiceHidden = document.getElementById('modal-service-hidden');
         const allModals = document.querySelectorAll('.modal-box');
 
         const openModal = (contentToShow, packageName) => {
-            // Hide all content first
             allModals.forEach(modal => modal.classList.add('hidden'));
-
-            // Show the correct content
             contentToShow.classList.remove('hidden');
 
-            // If it's the inquiry form, pre-fill the service
             if (contentToShow === inquiryModalContent && packageName) {
                 let formPackage = packageName;
                 if (packageName === "Scanista Growth Engine") {
                     formPackage = "Scanista Growth Engine (Full Suite)";
+                } else if (packageName === "AI-Powered Video (Veo3)") {
+                    formPackage = "AI-Powered Video (Veo3)";
                 }
                 modalServiceDisplay.value = formPackage;
                 modalServiceHidden.value = formPackage;
@@ -647,6 +776,20 @@
                 }
             });
         });
+        
+        navModalBtns.forEach(btn => {
+             btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const modalId = btn.getAttribute('href');
+                if (modalId === '#veo3-studio') {
+                    openModal(veo3StudioContent);
+                } else if (modalId === '#website-service') {
+                    openModal(websiteServiceContent);
+                } else if (modalId === '#qr-service') {
+                    openModal(qrServiceContent);
+                }
+            });
+        });
 
         serviceCardBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -655,7 +798,7 @@
                 if (serviceId === '#website-service') {
                     openModal(websiteServiceContent);
                 } else if (serviceId === '#video-service') {
-                    openModal(aiVideoArticleContent);
+                    openModal(veo3StudioContent);
                 } else if (serviceId === '#qr-service') {
                     openModal(qrServiceContent);
                 }
@@ -672,10 +815,32 @@
             }
         });
         
-        // Lead Magnet Form Handler
-        const leadMagnetForm = document.getElementById('lead-magnet-form');
-        leadMagnetForm.addEventListener('submit', function(e) {
-            // The form will submit normally to Formsubmit.co
+        // Form "Thank You" Message Logic
+        const formsWithThankYou = document.querySelectorAll('.form-with-thank-you');
+        formsWithThankYou.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const parentContainer = this.closest('.relative');
+                const thankYouMessage = parentContainer.querySelector('.modal-thank-you, #audit-thank-you, #main-inquiry-thank-you, #lead-magnet-thank-you');
+                const formContainer = this.closest('form, #audit-form-container');
+
+                const formData = new FormData(this);
+                fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                }).then(response => {
+                    if (response.ok) {
+                        formContainer.style.display = 'none';
+                        thankYouMessage.classList.remove('hidden');
+                    } else {
+                        alert('There was a problem. Please try again.');
+                    }
+                }).catch(error => {
+                    alert('A network error occurred. Please try again.');
+                });
+            });
         });
 
         // Dynamic text scaling in modals
@@ -687,16 +852,12 @@
 
             container.addEventListener('scroll', () => {
                 const viewportCenter = container.scrollTop + container.clientHeight / 2;
-
                 children.forEach(child => {
                     const childCenter = child.offsetTop + child.offsetHeight / 2;
                     const distance = Math.abs(viewportCenter - childCenter);
-                    
                     const maxDistance = container.clientHeight / 2;
-                    
                     let scale = 1 - (distance / maxDistance) * 0.1; 
                     scale = Math.max(0.9, Math.min(1, scale)); 
-
                     child.style.transform = `scale(${scale})`;
                 });
             });
@@ -708,6 +869,31 @@
              if(modal.id !== 'inquiry-modal-content') {
                  animateOnScroll(modal);
              }
+        });
+
+        // Growth Audit Logic
+        const auditButtons = document.querySelectorAll('.audit-btn');
+        const auditSteps = document.querySelectorAll('.audit-step');
+        const progressBar = document.getElementById('progress-bar');
+        const auditAnswers = {};
+
+        auditButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const step = button.closest('.audit-step');
+                const stepNumber = parseInt(step.id.split('-')[1]);
+                const nextStep = document.getElementById(`step-${stepNumber + 1}`);
+                
+                auditAnswers[stepNumber] = button.dataset.answer;
+                document.getElementById(`audit-answer-${stepNumber}`).value = button.dataset.answer;
+
+                step.classList.add('opacity-0', 'hidden');
+                nextStep.classList.remove('hidden');
+                setTimeout(() => {
+                    nextStep.classList.remove('opacity-0');
+                }, 50);
+
+                progressBar.style.width = `${(stepNumber / 3) * 100}%`;
+            });
         });
 
     </script>
